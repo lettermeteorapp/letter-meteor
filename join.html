@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LetterMeteor · Online oda</title>
+  <meta name="description" content="LetterMeteor online odasına katıl.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="LetterMeteor · Online oda">
+  <meta property="og:description" content="Odama gel! Aynı harfler, aynı anda, canlı skor.">
+  <style>
+    :root { --ink:#1E1B3A; --cream:#FFF9F0; --red:#E2685B; --red-edge:#B9473D; --green:#1E8A57; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Nunito","Segoe UI",sans-serif;
+      color:#fff; background:linear-gradient(180deg,#1B1F4B 0%,#3A3F7E 38%,#7A64A8 68%,#F4B79A 100%); display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { width:100%; max-width:380px; text-align:center; }
+    h1 { font-size:30px; margin:0 0 6px; text-shadow:0 3px 12px rgba(20,16,50,.45); }
+    p { margin:0 0 22px; opacity:.92; font-size:17px; }
+    .code { display:flex; gap:8px; justify-content:center; margin:0 0 26px; }
+    .tile { width:46px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px;
+      color:#fff; box-shadow:0 5px 0 rgba(0,0,0,.25); }
+    .btn { display:block; width:100%; padding:17px; border-radius:20px; font-weight:800; font-size:20px; text-decoration:none; margin:0 0 12px; border:0; cursor:pointer; }
+    .open { background:var(--red); color:#fff; box-shadow:0 6px 0 var(--red-edge); }
+    .store { background:var(--cream); color:var(--ink); box-shadow:0 5px 0 #D8CCE6; font-size:17px; }
+    .hint { font-size:14px; opacity:.85; margin-top:14px; }
+    .bad { display:none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="t">LetterMeteor</h1>
+    <p id="s"></p>
+    <div class="code" id="code"></div>
+    <a class="btn open" id="open" href="#"></a>
+    <a class="btn store" id="ios" href="https://apps.apple.com/app/id6737771593">App Store</a>
+    <a class="btn store" id="android" href="https://play.google.com/store/apps/details?id=alpy.LetterMeteor">Google Play</a>
+    <div class="hint" id="h"></div>
+  </main>
+  <script>
+    // Oda kodu ?c=KOD (yalnız harf/rakam, 4-10). Uygulama yüklüyse lettermeteor://join/KOD odaya sokar.
+    var q = new URLSearchParams(location.search);
+    var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+    var ok = code.length >= 4;
+    var tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+    var T = tr ? {
+      s: 'Odaya davet edildin! Aynı harfler, aynı anda, canlı skor.', open: 'Oyunu aç ve katıl',
+      h: 'Oyun yüklü değilse önce indir, sonra Online sekmesinden bu kodla katıl.', bad: 'Oda kodu bulunamadı.'
+    } : {
+      s: "You're invited to a room! Same letters, same time, live scores.", open: 'Open the game and join',
+      h: "Don't have the game? Get it, then join from the Online tab with this code.", bad: 'Room code not found.'
+    };
+    document.documentElement.lang = tr ? 'tr' : 'en';
+    document.getElementById('s').textContent = ok ? T.s : T.bad;
+    document.getElementById('h').textContent = T.h;
+    var colors = ['#2BA59C', '#5470D6', '#8462D4', '#E9638F', '#3B9BE0', '#E58A3A'];
+    var box = document.getElementById('code');
+    for (var i = 0; i < code.length; i++) {
+      var d = document.createElement('div'); d.className = 'tile'; d.textContent = code[i];
+      d.style.background = colors[(code.charCodeAt(i) + i) % colors.length]; box.appendChild(d);
+    }
+    var app = 'lettermeteor://join/' + code;
+    var open = document.getElementById('open');
+    open.textContent = T.open; open.href = app;
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!ok) open.style.display = 'none';
+    if (isAndroid) { open.style.display = 'none'; document.getElementById('ios').style.display = 'none'; }   // Android'de oyun bağlantıyı henüz tanımıyor: kodla katılır
+    if (isIOS) document.getElementById('android').style.display = 'none';
+    if (ok && isIOS) setTimeout(function () { location.href = app; }, 400);   // yüklüyse doğrudan açılır
+  </script>
+</body>
+</html>
