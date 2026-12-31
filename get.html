@@ -1,8 +1,8 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Get LetterMeteor</title>
 <meta property="og:title" content="LetterMeteor"><meta property="og:description" content="Build words from falling letters! Free word game."><meta property="og:image" content="https://lettermeteorapp.github.io/letter-meteor/img/icon.png">
 <script>
-// Paylaşım bağlantısı: iPhone/iPad → App Store; Android Play açılınca PLAY=true yapılır; diğerleri site
+// Paylaşım bağlantısı: iPhone/iPad → App Store; Android: PLAY=false iken beta sayfası, Play herkese açılınca PLAY=true; diğerleri site
 var PLAY=false,ua=navigator.userAgent||'';
 var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-location.replace(ios?'https://apps.apple.com/app/id6737771593':(PLAY&&/Android/i.test(ua))?'https://play.google.com/store/apps/details?id=alpy.LetterMeteor':'./#download');
+location.replace(ios?'https://apps.apple.com/app/id6737771593':/Android/i.test(ua)?(PLAY?'https://play.google.com/store/apps/details?id=alpy.LetterMeteor':'./android.html'):'./#download');
 </script></head><body><a href="./">LetterMeteor</a></body></html>
